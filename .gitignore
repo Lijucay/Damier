@@ -11,3 +11,7 @@ local.properties
 
 /app/google-services.json
 /.idea/
+/app/debug/app-debug.apk
+/architecture_audit.txt
+/app/debug/output-metadata.json
+/REVIEW.md
