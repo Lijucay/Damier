@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -85,6 +86,7 @@ import de.lijucay.damier.core.presentation.getShortUnitNamesById
 import de.lijucay.damier.core.presentation.layouts.ScreenContainer
 import de.lijucay.damier.activity.presentation.ActivityUi
 import de.lijucay.damier.check_in.presentation.CheckInUi
+import de.lijucay.damier.core.presentation.allShapes
 import de.lijucay.damier.core.presentation.viewmodels.UIViewModel
 import de.lijucay.damier.ui.theme.ActivityTheme
 import kotlinx.coroutines.launch

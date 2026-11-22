@@ -139,9 +139,7 @@ class MainActivity : ComponentActivity(), AndroidScopeComponent {
                     }
                 ) {
                     if (it) {
-                        OnBoarding(uiViewModel = uiViewModel) {
-                            uiViewModel.setFirstLaunch(false)
-                        }
+                        OnBoarding(uiViewModel = uiViewModel) { uiViewModel.setFirstLaunch(false) }
                     } else {
                         val entryProvider = koinEntryProvider<Any>(scope)
 
@@ -194,10 +192,8 @@ class MainActivity : ComponentActivity(), AndroidScopeComponent {
         when (val action = resolveIntentAction(intent)) {
             is IntentAction.OpenActivityDetails -> navigator.goToActivityDetailsFresh(action.id)
             is IntentAction.AddActivity -> navigator.goToAddActivity()
-            is IntentAction.NFCDetected -> {
-                lifecycleScope.launch {
-                    nfcManager.handleNfcIntent(action.intent)
-                }
+            is IntentAction.NFCDetected -> lifecycleScope.launch {
+                nfcManager.handleNfcIntent(action.intent)
             }
             null -> Unit
         }

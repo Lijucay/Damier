@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.lijucay.damier.R
 import de.lijucay.damier.activity.presentation.Cell
+import de.lijucay.damier.core.presentation.allShapes
 import de.lijucay.damier.core.presentation.components.text.DefaultText
 import de.lijucay.damier.core.presentation.components.text.LargeTitleText
 import de.lijucay.damier.shared.ReferenceType

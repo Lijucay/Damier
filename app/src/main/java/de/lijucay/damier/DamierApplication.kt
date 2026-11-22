@@ -14,6 +14,8 @@ class DamierApplication : Application() {
         super.onCreate()
 
         FirebaseApp.initializeApp(this)
+
+        // Turn off crashlytics no matter if it was turned on first
         if (BuildConfig.DEBUG) {
             FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = false
         }

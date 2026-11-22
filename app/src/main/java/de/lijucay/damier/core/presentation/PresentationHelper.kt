@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -16,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
 import androidx.navigation3.runtime.NavKey
 import de.lijucay.damier.check_in.presentation.CheckInGroupUi
 import de.lijucay.damier.activity.domain.WaffleDiagramData
@@ -149,3 +153,39 @@ fun List<CheckInGroupUi>.toDayOfWeekDistribution(): Map<DayOfWeek, Int> {
 
     return DayOfWeek.entries.associateWith { counts[it] ?: 0 }
 }
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+fun allShapes() = listOf(
+    MaterialShapes.Arch,
+    MaterialShapes.Arrow,
+    MaterialShapes.Boom,
+    MaterialShapes.Bun,
+    MaterialShapes.Burst,
+    MaterialShapes.Circle,
+    MaterialShapes.ClamShell,
+    MaterialShapes.Clover4Leaf,
+    MaterialShapes.Clover8Leaf,
+    MaterialShapes.Cookie4Sided,
+    MaterialShapes.Cookie6Sided,
+    MaterialShapes.Cookie7Sided,
+    MaterialShapes.Cookie9Sided,
+    MaterialShapes.Cookie12Sided,
+    MaterialShapes.Diamond,
+    MaterialShapes.Fan,
+    MaterialShapes.Flower,
+    MaterialShapes.Gem,
+    MaterialShapes.Ghostish,
+    MaterialShapes.Heart,
+    MaterialShapes.Oval,
+    MaterialShapes.Pentagon,
+    MaterialShapes.Pill,
+    MaterialShapes.PixelCircle,
+    MaterialShapes.PixelTriangle,
+    MaterialShapes.Puffy,
+    MaterialShapes.PuffyDiamond,
+    MaterialShapes.Slanted,
+    MaterialShapes.SoftBoom,
+    MaterialShapes.SoftBurst,
+    MaterialShapes.Sunny,
+    MaterialShapes.VerySunny
+)

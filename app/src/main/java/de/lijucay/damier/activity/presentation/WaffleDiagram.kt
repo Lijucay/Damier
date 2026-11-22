@@ -8,11 +8,14 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import de.lijucay.damier.activity.domain.WaffleDiagramData
+import de.lijucay.damier.core.presentation.allShapes
 import de.lijucay.damier.shared.ReferenceType
 import java.time.DayOfWeek
 import java.time.LocalDate

@@ -15,14 +15,18 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
 import compose.icons.TablerIcons
 import compose.icons.tablericons.AlertTriangle
 import compose.icons.tablericons.Check
+import de.lijucay.damier.core.presentation.allShapes
 import de.lijucay.damier.shared.ReferenceType
 import java.time.LocalDate
 
@@ -34,6 +38,7 @@ fun Cell(
     currentDate: LocalDate,
     endDate: LocalDate,
     reference: Int,
+    shape: RoundedPolygon = remember { allShapes().random() },
     type: ReferenceType,
 ) {
     val cellColor = getCellColor(
@@ -47,14 +52,14 @@ fun Cell(
     Box(
         modifier = modifier
             .aspectRatio(1f)
-            .clip(MaterialShapes.Square.toShape())
+            .clip(if (checkInCount > 0) shape.toShape() else MaterialShapes.Square.toShape())
             .background(color = cellColor)
             .then(
                 if (currentDate.isEqual(endDate)) {
                     Modifier.border(
                         width = 2.dp,
                         color = cellColor.copy(alpha = 1f),
-                        shape = MaterialShapes.Square.toShape()
+                        shape = if (checkInCount > 0) shape.toShape() else MaterialShapes.Square.toShape()
                     )
                 } else Modifier
             ),
