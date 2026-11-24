@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -19,12 +18,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.RoundedPolygon
 import androidx.navigation3.runtime.NavKey
-import de.lijucay.damier.check_in.presentation.CheckInGroupUi
 import de.lijucay.damier.activity.domain.WaffleDiagramData
 import de.lijucay.damier.activity.presentation.ActivityUi
 import de.lijucay.damier.activity.presentation.SortMode
+import de.lijucay.damier.check_in.presentation.CheckInGroupUi
 import de.lijucay.damier.check_in.presentation.CheckInUi
 import de.lijucay.damier.core.presentation.models.toDisplayableDateTime
 import de.lijucay.damier.shared.ReferenceType
