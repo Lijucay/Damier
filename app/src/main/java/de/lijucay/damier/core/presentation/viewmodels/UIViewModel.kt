@@ -10,6 +10,7 @@ import de.lijucay.damier.core.domain.InfoMode
 import de.lijucay.damier.core.presentation.DisplayMode
 import de.lijucay.damier.core.presentation.SnackbarEvent
 import de.lijucay.damier.activity.presentation.SortMode
+import de.lijucay.damier.core.presentation.ThemeMode
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -52,6 +53,25 @@ class UIViewModel(
             scope = viewModelScope,
             started = SharingStarted.Lazily,
             initialValue = true
+        )
+
+    val useDynamicColorScheme = dataStore.data
+        .map { it[DataPreferences.Keys.useDynamicColorScheme] ?: true }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = true
+        )
+
+    val themeMode = dataStore.data
+        .map {
+            it[DataPreferences.Keys.themeMode]?.let { mode -> ThemeMode.valueOf(mode) }
+                ?: ThemeMode.SYSTEM
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = ThemeMode.SYSTEM
         )
 
     val firstLaunch = dataStore.data
@@ -128,6 +148,18 @@ class UIViewModel(
     fun changeShowSnackbar(shouldShow: Boolean) {
         viewModelScope.launch {
             dataStore.edit { it[DataPreferences.Keys.showSnackbar] = shouldShow }
+        }
+    }
+
+    fun changeUseDynamicColorScheme(shouldUse: Boolean) {
+        viewModelScope.launch {
+            dataStore.edit { it[DataPreferences.Keys.useDynamicColorScheme] = shouldUse }
+        }
+    }
+
+    fun changeThemeMode(theme: ThemeMode) {
+        viewModelScope.launch {
+            dataStore.edit { it[DataPreferences.Keys.themeMode] = theme.name }
         }
     }
 

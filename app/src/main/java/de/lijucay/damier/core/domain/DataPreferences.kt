@@ -13,6 +13,8 @@ object DataPreferences {
         val showMaxAmount = booleanPreferencesKey("show_max_amount")
         val backupDirUri = stringPreferencesKey("backup_dir_uri")
         val showSnackbar = booleanPreferencesKey("show_snackbar")
+        val useDynamicColorScheme = booleanPreferencesKey("use_dynamic_color_scheme")
+        val themeMode = stringPreferencesKey("theme_mode") // dark | light | system
 
         val displayMode = stringPreferencesKey("display_mode")
         val sortMode = stringPreferencesKey("sort_mode")

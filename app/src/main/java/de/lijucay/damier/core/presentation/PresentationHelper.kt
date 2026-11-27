@@ -3,6 +3,7 @@ package de.lijucay.damier.core.presentation
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.displayCutout
@@ -24,6 +25,9 @@ import de.lijucay.damier.activity.presentation.ActivityUi
 import de.lijucay.damier.activity.presentation.SortMode
 import de.lijucay.damier.check_in.presentation.CheckInGroupUi
 import de.lijucay.damier.check_in.presentation.CheckInUi
+import de.lijucay.damier.core.presentation.ThemeMode.DARK
+import de.lijucay.damier.core.presentation.ThemeMode.LIGHT
+import de.lijucay.damier.core.presentation.ThemeMode.SYSTEM
 import de.lijucay.damier.core.presentation.models.toDisplayableDateTime
 import de.lijucay.damier.shared.ReferenceType
 import kotlinx.serialization.Serializable
@@ -32,18 +36,7 @@ import java.time.LocalDateTime
 import java.util.UUID
 import kotlin.random.Random
 
-sealed interface Destination {
-    @Serializable data object ActivityList : NavKey
-    @Serializable data object AddActivity : NavKey
 
-    @Serializable data class ActivityDetails(val activityId: String) : NavKey
-
-    @Serializable data class EditActivity(val activityId: String) : NavKey
-
-    @Serializable data object Settings : NavKey
-
-    @Serializable data object ReadLogsScreen : NavKey
-}
 
 @Composable
 fun Modifier.adaptiveHorizontalCutoutPadding(
@@ -187,3 +180,14 @@ fun allShapes() = listOf(
     MaterialShapes.Sunny,
     MaterialShapes.VerySunny
 )
+
+enum class ThemeMode {
+    DARK, LIGHT, SYSTEM;
+}
+
+@Composable
+fun ThemeMode.useDarkTheme(): Boolean = when (this) {
+    DARK -> true
+    LIGHT -> false
+    SYSTEM -> isSystemInDarkTheme()
+}

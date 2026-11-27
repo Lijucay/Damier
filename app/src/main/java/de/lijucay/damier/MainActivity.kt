@@ -42,6 +42,7 @@ import de.lijucay.damier.core.domain.resolveIntentAction
 import de.lijucay.damier.core.presentation.Navigator
 import de.lijucay.damier.core.presentation.adaptiveHorizontalCutoutPadding
 import de.lijucay.damier.core.presentation.dialogs.InfoDialog
+import de.lijucay.damier.core.presentation.useDarkTheme
 import de.lijucay.damier.core.presentation.viewmodels.UIViewModel
 import de.lijucay.damier.debug.DebugDataSeeder
 import de.lijucay.damier.nfc.domain.NfcManager
@@ -92,6 +93,9 @@ class MainActivity : ComponentActivity(), AndroidScopeComponent {
                 uiViewModel.setWindowSizeInfo(isWidthAtLeastExpanded, isHeightAtLeastExpanded)
             }
 
+            val useDynamicColorScheme by uiViewModel.useDynamicColorScheme.collectAsStateWithLifecycle()
+            val themeMode by uiViewModel.themeMode.collectAsStateWithLifecycle()
+
             val firstLaunch by uiViewModel.firstLaunch.collectAsStateWithLifecycle()
             val listDetailsStrategy = rememberListDetailSceneStrategy<Any>(
                 paneExpansionState = rememberPaneExpansionState(),
@@ -127,7 +131,10 @@ class MainActivity : ComponentActivity(), AndroidScopeComponent {
                 }
             }
 
-            DamierTheme {
+            DamierTheme(
+                dynamicColor = useDynamicColorScheme,
+                darkTheme = themeMode.useDarkTheme()
+            ) {
                 val intAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
                 val floatAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
 

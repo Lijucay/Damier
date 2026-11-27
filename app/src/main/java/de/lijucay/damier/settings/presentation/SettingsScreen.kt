@@ -7,6 +7,7 @@ import android.nfc.NfcAdapter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -26,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.firebase.crashlytics.FirebaseCrashlytics
@@ -36,6 +38,7 @@ import compose.icons.tablericons.Bell
 import compose.icons.tablericons.Bug
 import compose.icons.tablericons.CalendarEvent
 import compose.icons.tablericons.ChartBar
+import compose.icons.tablericons.ColorSwatch
 import compose.icons.tablericons.FileExport
 import compose.icons.tablericons.FileImport
 import compose.icons.tablericons.FileText
@@ -85,6 +88,8 @@ fun SettingsScreen(
     val showMaxAmount by uiViewModel.showMaxAmount.collectAsStateWithLifecycle()
     val savedDirUri by uiViewModel.savedDirUri.collectAsStateWithLifecycle()
     val showSnackbar by uiViewModel.showSnackbar.collectAsStateWithLifecycle()
+    val useDynamicColorScheme by uiViewModel.useDynamicColorScheme.collectAsStateWithLifecycle()
+    val themeMode by uiViewModel.themeMode.collectAsStateWithLifecycle()
 
     var backupUri by remember { mutableStateOf<Uri?>(null) }
 
@@ -220,11 +225,21 @@ fun SettingsScreen(
     ) {
         Column(
             modifier = modifier
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             PreferenceCategoryTitle(
                 title = stringResource(R.string.app_settings)
             )
+            // Todo: Dropdown for dark-mode settings
+            SwitchPreference(
+                title = stringResource(R.string.use_dynamic_colors),
+                subTitle = stringResource(R.string.use_dynamic_colors_expl),
+                icon = TablerIcons.ColorSwatch,
+                checked = useDynamicColorScheme
+            ) { checked ->
+                uiViewModel.changeUseDynamicColorScheme(checked)
+            }
             SwitchPreference(
                 title = stringResource(R.string.show_snackbar),
                 subTitle = stringResource(R.string.show_snackbar_expl),
@@ -256,6 +271,7 @@ fun SettingsScreen(
             Preference(
                 title = stringResource(R.string.backup_data),
                 summary = stringResource(R.string.backup_data_summary),
+                isFirstItem = true,
                 iconVector = TablerIcons.FileExport
             ) {
                 val currentUri = backupUri
@@ -294,6 +310,7 @@ fun SettingsScreen(
             Preference(
                 title = stringResource(R.string.format_nfc_chip),
                 summary = stringResource(R.string.format_nfc_chip_explanation),
+                isLastItem = true,
                 iconVector = TablerIcons.Nfc
             ) {
                 nfcViewModel.startNfcWrite()
